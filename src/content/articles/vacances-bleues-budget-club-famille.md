@@ -9,6 +9,7 @@ categories: ["Voyage"]
 categorySlugs: ["travel"]
 excerpt: "Huit clubs, des prix relevés le 28 novembre 2026, et le calcul complet pour quatre : ce que la demi-pension couvre vraiment, ce qui s'ajoute à la facture, et les cas où le club n'est pas le bon choix."
 image: "/images/vacances-bleues-budget-club-famille-cover.jpg"
+pinned: true
 ---
 
 Quand on compare un hôtel et une location pour une semaine en famille, on oublie presque toujours la troisième option : le club de vacances à pension. Son prix par nuit paraît élevé, parce qu'on le compare à celui d'une chambre nue. C'est une erreur de lecture. Le club vend autre chose — les repas, la garde des enfants, les activités, la piscine — et c'est seulement une fois tout cela additionné que la comparaison devient honnête.

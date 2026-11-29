@@ -9,6 +9,7 @@ categories: ["Maison & déco"]
 categorySlugs: ["home-decor"]
 excerpt: "Fermeté réglable de chaque côté, 120 nuits d'essai, reconditionné : ce qu'un matelas ajustable change pour un couple, et les points à vérifier."
 image: "/images/matelas-ajustable-deux-fermetes-cover.jpg"
+featured: true
 ---
 
 La plupart des matelas vendus en France ont une seule fermeté. On les essaie quelques minutes en magasin, on hésite entre souple, medium et ferme, puis on rentre avec un compromis. Pour une personne seule, ce compromis est déjà approximatif. Pour un couple, il est presque toujours mauvais pour l'un des deux.

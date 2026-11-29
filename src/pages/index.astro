@@ -4,8 +4,14 @@ import Layout from "../layouts/Layout.astro";
 import { categories, categoryUrl } from "../lib/categories";
 import { truncate } from "../lib/format";
 
+// Les articles épinglés (`pinned`) passent devant, puis tri par date décroissante.
 const articles = (await getCollection("articles"))
-  .sort((a, b) => b.data.date.localeCompare(a.data.date));
+  .sort((a, b) => {
+    const ap = a.data.pinned ? 1 : 0;
+    const bp = b.data.pinned ? 1 : 0;
+    if (ap !== bp) return bp - ap;
+    return b.data.date.localeCompare(a.data.date);
+  });
 
 function postUrl(a: typeof articles[0]) {
   return `/${a.data.year}/${a.data.month}/${a.data.day}/${a.data.postSlug}/`;
@@ -16,7 +22,7 @@ const shown = new Set<string>();
 function markShown(a: typeof articles[0]) { shown.add(a.data.postSlug); }
 function isNew(a: typeof articles[0]) { return !shown.has(a.data.postSlug); }
 
-// 1. Hero: latest article
+// 1. Hero : l'article épinglé le plus récent, sinon le plus récent tout court
 const hero = articles[0];
 if (hero) markShown(hero);
 

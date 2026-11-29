@@ -9,6 +9,7 @@ categories: ["Mode femme"]
 categorySlugs: ["womens-fashion"]
 excerpt: "Chaussures, trois couches, visibilité : ce qui compte pour courir l'hiver, ce qu'on peut éviter, et les prix relevés chez Direct Running."
 image: "/images/courir-hiver-equipement-running-cover.jpg"
+featured: true
 ---
 
 Le premier dimanche de décembre, les parcs sont pleins de coureurs en collant et bonnet, et les corridas de Noël affichent complet. Trois semaines plus tard, la moitié de ces mêmes coureurs a disparu. Ce n'est presque jamais un problème de motivation : c'est un problème d'équipement. On part en tenue d'été, on a froid aux mains pendant vingt minutes, on rentre trempé, et la sortie suivante devient une corvée.

@@ -14,6 +14,11 @@ const articles = defineCollection({
     image: z.string().optional(),
     /** Mis en avant sur la page d'accueil (section « À la une »). */
     featured: z.boolean().default(false),
+    /**
+     * Épingle l'article en tête de la page d'accueil : le hero affiche
+     * l'article épinglé le plus récent, ou à défaut le plus récent tout court.
+     */
+    pinned: z.boolean().default(false),
   }),
 });
 
