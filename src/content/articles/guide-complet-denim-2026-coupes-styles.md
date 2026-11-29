@@ -9,7 +9,6 @@ categories: ["Denim"]
 categorySlugs: ["denim-favorites"]
 excerpt: "Le denim reste l'épine dorsale de toute garde-robe moderne. Ce guide explore les styles, coupes et façons de porter le jean pour chaque morphologie et chaque occasion en 2026."
 image: "/images/denim_cover.jpg"
-featured: true
 ---
 
 Le denim est depuis longtemps l’épine dorsale de la garde-robe moderne. Depuis ses humbles origines comme vêtement de travail pour les mineurs et les ouvriers à la fin du XIXe siècle jusqu’à son statut actuel d’incontournable de la mode mondiale, le denim est peut-être le tissu le plus démocratique qui existe. En 2026, le denim continue d’évoluer, avec de nouvelles silhouettes, des innovations durables et des possibilités de style qui le rendent plus polyvalent que jamais.
