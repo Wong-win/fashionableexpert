@@ -91,7 +91,7 @@ Un mot sur les intermédiaires. Des sociétés proposent de réclamer à votre p
 
 ## Les erreurs qui font perdre le droit
 
-La première est d'accepter un bon d'achat ou un voucher en pensant qu'il s'agit d'un geste définitif. Un bon n'est pas une indemnisation, et l'accepter sans réserve peut éteindre la réclamation. Si vous prenez le bon, faites-le par écrit en précisant qu'il ne vaut pas renonciation aux autres droits.
+La première est d'accepter un bon d'achat ou un avoir en pensant qu'il s'agit d'un geste définitif. Un bon n'est pas une indemnisation, et l'accepter sans réserve peut éteindre la réclamation. Si vous prenez le bon, faites-le par écrit en précisant qu'il ne vaut pas renonciation aux autres droits.
 
 La deuxième est de ne pas conserver les justificatifs. Sans carte d'embarquement, sans preuve de l'heure d'arrivée réelle, la compagnie peut contester le retard. Photographiez l'écran des départs, gardez le mail d'annulation, notez l'heure d'atterrissage.
 
