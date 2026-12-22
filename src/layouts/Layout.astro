@@ -62,14 +62,18 @@ const consentMaxAge = String(siteInfo.consent.maxAgeDays * 24 * 3600 * 1000);
     <meta name="fe-consent-max-age" content={consentMaxAge} />
 
     <!--
-      Consentement cookies + chargement de la mesure d'audience.
+      Consentement cookies + chargement de la mesure d'audience et de la
+      bannière publicitaire.
 
       Principe retenu : la mesure d'audience est chargée par défaut, sans
       attendre un choix, afin que chaque visite soit comptée comme un hit
       réel. Seul un refus explicite (bouton « Refuser », ou signal DNT/GPC)
-      la neutralise. Les signaux « Do Not Track » et « Global Privacy
-      Control » sont lus comme un refus : aucun traceur de mesure n'est
-      alors chargé et les cookies déjà déposés sont purgés.
+      la neutralise. La bannière publicitaire (SDK Kwanko / Metaffiliation)
+      n'est chargée, elle, qu'après un accord explicite (bouton « Accepter »
+      ou case « Publicité » cochée dans les préférences). Les signaux
+      « Do Not Track » et « Global Privacy Control » sont lus comme un
+      refus : aucun traceur de mesure ou publicitaire n'est alors chargé et
+      les cookies déjà déposés sont purgés.
     -->
     <script is:inline>
       (function () {
@@ -99,15 +103,15 @@ const consentMaxAge = String(siteInfo.consent.maxAgeDays * 24 * 3600 * 1000);
         }
 
         /**
-         * Supprime les cookies et le stockage local de mesure d'audience
-         * (_ga, _ga_XXXX, _gcs) ainsi que ceux des réseaux d'affiliation.
+         * Supprime les cookies et le stockage local dont le nom satisfait
+         * `test(nom)`.
          *
          * Un cookie ne peut être supprimé que si le domaine et le chemin
          * correspondent à ceux utilisés lors de son dépôt : Google Analytics
          * pose ses cookies sur le domaine principal (fashionableexpert.com),
          * pas sur le sous-domaine www. On essaie donc toutes les variantes.
          */
-        function purgeOptionalCookies() {
+        function purgeMatching(test) {
           try {
             var host = location.hostname;
             var bare = host.replace(/^www\./, "");
@@ -116,7 +120,7 @@ const consentMaxAge = String(siteInfo.consent.maxAgeDays * 24 * 3600 * 1000);
             for (var i = 0; i < cookies.length; i++) {
               var name = cookies[i].split("=")[0].trim();
               if (!name) continue;
-              if (/^_ga/.test(name) || name === "_gcs" || /^kwkn/i.test(name)) {
+              if (test(name)) {
                 for (var d = 0; d < domains.length; d++) {
                   document.cookie =
                     name +
@@ -126,9 +130,28 @@ const consentMaxAge = String(siteInfo.consent.maxAgeDays * 24 * 3600 * 1000);
               }
             }
             Object.keys(localStorage).forEach(function (k) {
-              if (/^_ga/.test(k) || /^kwkn/i.test(k)) localStorage.removeItem(k);
+              if (test(k)) localStorage.removeItem(k);
             });
           } catch (e) {}
+        }
+
+        function isAnalyticsKey(name) {
+          return /^_ga/.test(name) || name === "_gcs";
+        }
+        function isAdKey(name) {
+          return /^kwkn/i.test(name);
+        }
+        /** Tout ce qui relève d'un choix : mesure d'audience + publicité. */
+        function purgeOptionalCookies() {
+          purgeMatching(function (n) {
+            return isAnalyticsKey(n) || isAdKey(n);
+          });
+        }
+        function purgeAnalyticsStorage() {
+          purgeMatching(isAnalyticsKey);
+        }
+        function purgeAdStorage() {
+          purgeMatching(isAdKey);
         }
 
         window.FE_CONSENT = {
@@ -196,59 +219,114 @@ const consentMaxAge = String(siteInfo.consent.maxAgeDays * 24 * 3600 * 1000);
           window.gtag("config", GA_ID);
         }
 
+        /**
+         * Charge les bannières publicitaires (emplacements [data-ad-slot]).
+         *
+         * Kwanko ne rend pas la bannière dans le conteneur qu'on lui donne :
+         * son SDK cherche, parmi tous les <script> de la page, celui dont le
+         * texte cite l'identifiant de l'emplacement, puis rend l'annonce dans
+         * le parent de ce script. Un script inséré par l'attribut src a un
+         * texte vide, donc il est ignoré et l'annonce est rendue dans un div
+         * jamais ajouté au document : la bannière est téléchargée mais reste
+         * invisible. L'appel getSlot doit donc se trouver dans un script en
+         * ligne, placé dans le conteneur, avec l'identifiant de l'emplacement
+         * dans son texte. Le chargeur du SDK est ajouté à côté ; l'appel attend
+         * son arrivée.
+         */
+        function loadAds() {
+          var slots = Array.prototype.slice.call(document.querySelectorAll("[data-ad-slot]"));
+          slots.forEach(function (el) {
+            if (el.getAttribute("data-ad-loaded") === "1") return;
+            el.setAttribute("data-ad-loaded", "1");
+            var banner = el.parentNode && el.parentNode.classList && el.parentNode.classList.contains("banner-ad")
+              ? el.parentNode
+              : null;
+            if (banner) banner.hidden = false;
+
+            var uuid = el.getAttribute("data-ad-slot");
+            var inline = document.createElement("script");
+            inline.type = "text/javascript";
+            inline.text =
+              "(function(){var slot=" + JSON.stringify(uuid) + ",n=0;" +
+              "function go(){if(window.KwankoSDKLoader){try{new window.KwankoSDKLoader.getSlot(slot)}catch(e){}}" +
+              "else if(++n<100){setTimeout(go,100)}}go()})();";
+            el.appendChild(inline);
+
+            var loader = document.createElement("script");
+            loader.type = "text/javascript";
+            loader.async = true;
+            loader.src = el.getAttribute("data-ad-loader");
+            el.appendChild(loader);
+          });
+        }
+
         function applyConsent(c) {
           var analytics = !!(c && c.analytics);
+          var ads = !!(c && c.advertising);
           window.gtag("consent", "update", {
             analytics_storage: analytics ? "granted" : "denied",
-            ad_storage: "denied",
-            ad_user_data: "denied",
-            ad_personalization: "denied",
+            ad_storage: ads ? "granted" : "denied",
+            ad_user_data: ads ? "granted" : "denied",
+            ad_personalization: ads ? "granted" : "denied",
           });
           if (analytics) loadAnalytics();
-          else purgeOptionalCookies();
+          else purgeAnalyticsStorage();
+          if (ads) loadAds();
+          else purgeAdStorage();
         }
 
         // ---- Démarrage ----
-        var stored = window.FE_CONSENT.get();
+        //
+        // Ce script est inséré dans le <head> : à cet instant le corps du
+        // document n'est pas encore analysé, donc aucun emplacement
+        // publicitaire n'existe dans le DOM. Le démarrage attend la fin de
+        // l'analyse du document, sinon la bannière d'un visiteur qui a déjà
+        // donné son accord ne serait jamais affichée.
+        function start() {
+          // DNT / GPC : refus exprimé par le navigateur. Aucun traceur de
+          // mesure ni de publicité n'est chargé, le bandeau ne s'affiche pas
+          // et ce qui a pu être déposé auparavant est effacé.
+          if (privacySignalRequested()) {
+            window.FE_CONSENT.set({ necessary: true, analytics: false, advertising: false, ts: Date.now() });
+            purgeOptionalCookies();
+            window.gtag("consent", "update", {
+              analytics_storage: "denied",
+              ad_storage: "denied",
+              ad_user_data: "denied",
+              ad_personalization: "denied",
+            });
+            return;
+          }
 
-        // DNT / GPC : refus exprimé par le navigateur. Aucun traceur de
-        // mesure n'est chargé, le bandeau ne s'affiche pas et ce qui a pu
-        // être déposé auparavant est effacé.
-        if (privacySignalRequested()) {
-          window.FE_CONSENT.set({ necessary: true, analytics: false, ts: Date.now() });
-          purgeOptionalCookies();
-          window.gtag("consent", "update", {
-            analytics_storage: "denied",
-            ad_storage: "denied",
-            ad_user_data: "denied",
-            ad_personalization: "denied",
-          });
-          return;
-        }
+          var stored = window.FE_CONSENT.get();
+          // Mesure d'audience : chargée par défaut (hit réel à chaque visite),
+          // sauf si un refus a déjà été enregistré lors d'une visite précédente.
+          var analytics = !stored || stored.analytics !== false;
+          // Publicité (bannière Kwanko / liens suivis) : uniquement sur accord
+          // explicite. Un ancien consentement sans champ `advertising` vaut refus.
+          var ads = !!(stored && stored.advertising === true);
 
-        // Mesure d'audience : chargée par défaut (hit réel à chaque visite),
-        // sauf si un refus a déjà été enregistré lors d'une visite précédente.
-        if (!stored || stored.analytics !== false) {
-          loadAnalytics();
           window.gtag("consent", "update", {
-            analytics_storage: "granted",
-            ad_storage: "denied",
-            ad_user_data: "denied",
-            ad_personalization: "denied",
+            analytics_storage: analytics ? "granted" : "denied",
+            ad_storage: ads ? "granted" : "denied",
+            ad_user_data: ads ? "granted" : "denied",
+            ad_personalization: ads ? "granted" : "denied",
           });
-        } else {
-          window.gtag("consent", "update", {
-            analytics_storage: "denied",
-            ad_storage: "denied",
-            ad_user_data: "denied",
-            ad_personalization: "denied",
-          });
-          purgeOptionalCookies();
+          if (analytics) loadAnalytics();
+          else purgeAnalyticsStorage();
+          if (ads) loadAds();
+          else purgeAdStorage();
         }
 
         window.addEventListener("fe:consent-changed", function (e) {
           applyConsent(e.detail);
         });
+
+        if (document.readyState === "loading") {
+          document.addEventListener("DOMContentLoaded", start);
+        } else {
+          start();
+        }
       })();
     </script>
   </head>

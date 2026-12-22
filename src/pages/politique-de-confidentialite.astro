@@ -16,7 +16,7 @@ import { siteInfo, publisherAddressHtml } from "../data/site-info";
       juridiques, les durées de conservation et les modalités d'exercice de vos droits, conformément
       au Règlement (UE) 2016/679 (RGPD), à la loi n° 78-17 du 6 janvier 1978 modifiée et, pour les
       visiteurs résidant au Royaume-Uni, au UK GDPR.
-      <br /><strong>Dernière mise à jour :</strong> 16 novembre 2026.
+      <br /><strong>Dernière mise à jour :</strong> 22 décembre 2026.
     </p>
 
     <h2>1. Responsable du traitement</h2>
@@ -44,8 +44,10 @@ import { siteInfo, publisherAddressHtml } from "../data/site-info";
       profilage publicitaire. Aucune newsletter n'est distribuée. La page de contact ne recueille
       aucune information : elle invite à écrire directement à l'adresse électronique ci-dessus,
       dont l'usage reste sous le contrôle de l'expéditeur. Certains articles comportent des liens
-      d'affiliation signalés comme tels ; le site ne diffuse en revanche ni bannière publicitaire
-      ni traceur publicitaire.
+      d'affiliation signalés comme tels, et la page d'accueil peut afficher une bannière
+      publicitaire du réseau d'affiliation Kwanko (Metaffiliation) : cette bannière et les
+      traceurs associés ne sont chargés qu'avec votre consentement explicite, et aucun profilage
+      publicitaire n'est réalisé par l'éditeur.
     </p>
 
     <h2>3. Données traitées</h2>
@@ -61,6 +63,11 @@ import { siteInfo, publisherAddressHtml } from "../data/site-info";
       <li><strong>Identifiant de clic d'affiliation</strong> (click ID) et page d'origine du
         clic, transmis au réseau d'affiliation et au marchand lorsque vous cliquez sur un lien
         d'affiliation, afin que la commission puisse être attribuée.</li>
+      <li><strong>Données liées à la bannière publicitaire</strong> (identifiant de clic ou
+        d'impression, données de navigation, page consultée, choix de consentement), transmises
+        au réseau d'affiliation Kwanko (Metaffiliation) uniquement lorsque vous avez accepté la
+        catégorie « Publicité » du bandeau cookies, afin d'afficher la bannière et d'en mesurer
+        les performances.</li>
       <li><strong>Choix de consentement</strong> : l'option que vous retenez sur les cookies,
         conservée dans le stockage local de votre navigateur.</li>
       <li><strong>Journaux de connexion techniques</strong> : conservés par l'hébergeur pour la
@@ -93,6 +100,12 @@ import { siteInfo, publisherAddressHtml } from "../data/site-info";
             marchand lorsque vous cliquez sur un lien d'affiliation</td>
           <td>Intérêt légitime de l'éditeur (art. 6.1.f RGPD), partagé avec le réseau
             d'affiliation et le marchand</td>
+        </tr>
+        <tr>
+          <td>Afficher la bannière publicitaire et en mesurer les impressions et les clics</td>
+          <td>Identifiant de clic ou d'impression, données de navigation, choix de consentement</td>
+          <td>Consentement (art. 6.1.a RGPD) — uniquement si la catégorie « Publicité » est
+            acceptée</td>
         </tr>
         <tr>
           <td>Mesurer la fréquentation de manière anonyme, sans cookie ni identifiant
@@ -146,8 +159,10 @@ import { siteInfo, publisherAddressHtml } from "../data/site-info";
         </tr>
         <tr>
           <td>{siteInfo.adNetworks.map((n) => n.name).join(", ")}</td>
-          <td>Réseau d'affiliation — suivi des clics</td>
-          <td>Identifiant de clic, page d'origine</td>
+          <td>Réseau d'affiliation et publicitaire — bannière (Metaffiliation) et suivi des
+            clics</td>
+          <td>Identifiant de clic ou d'impression, page d'origine, données de navigation de la
+            bannière (avec consentement)</td>
         </tr>
         <tr>
           <td>Les marchands référencés</td>
@@ -307,12 +322,27 @@ import { siteInfo, publisherAddressHtml } from "../data/site-info";
           <td>Cookie</td>
           <td>13 mois</td>
         </tr>
+        {
+          siteInfo.adNetworks.map((n) => (
+            <tr>
+              <td>{n.tracker}</td>
+              <td>Affichage et mesure de la bannière publicitaire, suivi des clics d'affiliation
+                — chargés uniquement avec votre consentement</td>
+              <td>{n.name}</td>
+              <td>Cookie et stockage local</td>
+              <td>{n.duration}</td>
+            </tr>
+          ))
+        }
       </tbody>
     </table>
     <p>
-      Les liens d'affiliation ne déposent aucun traceur sur ce site. Le clic vous redirige vers
-      le site du marchand, qui applique sa propre politique de cookies ; l'identifiant de clic
-      transmis à cette occasion est décrit au point 3.
+      Les liens d'affiliation ne déposent aucun traceur sur ce site avant le clic : celui-ci vous
+      redirige vers action.metaffiliation.com puis vers le site du marchand, qui appliquent
+      leurs propres politiques de cookies ; l'identifiant de clic transmis à cette occasion est
+      décrit au point 3. En revanche, si vous acceptez la catégorie « Publicité », la bannière
+      de la page d'accueil est chargée depuis img.metaffiliation.com et le réseau Kwanko peut
+      alors déposer les traceurs listés ci-dessus.
     </p>
 
     <h3>12.2 Conditions de dépôt</h3>
@@ -326,9 +356,17 @@ import { siteInfo, publisherAddressHtml } from "../data/site-info";
       mois.
     </p>
     <p>
+      La bannière publicitaire suit une règle différente : elle n'est chargée qu'après un accord
+      explicite (bouton « Accepter » ou case « Publicité et liens d'affiliation » cochée dans
+      les préférences), et la case correspondante n'est jamais cochée par défaut. Tant que vous
+      n'avez pas accepté, la bannière n'est pas chargée et aucun traceur publicitaire n'est
+      déposé ; si vous retirez votre accord, les cookies et le stockage local du réseau
+      (<code>kwkn*</code>) sont supprimés de votre navigateur.
+    </p>
+    <p>
       Les signaux « Do Not Track » (DNT) et « Global Privacy Control » (GPC) de votre navigateur
       sont pris en compte comme un refus : dans ce cas, aucun bandeau n'est affiché, aucun
-      traceur de mesure n'est chargé et les cookies de mesure déjà déposés sont supprimés. Vous
+      traceur de mesure ou publicitaire n'est chargé et les cookies déjà déposés sont supprimés. Vous
       pouvez également paramétrer votre navigateur pour bloquer ou supprimer les cookies : le
       site reste consultable, mais la mesure d'audience ne fonctionnera alors plus.
     </p>
@@ -352,8 +390,11 @@ import { siteInfo, publisherAddressHtml } from "../data/site-info";
     <h3>12.4 Mesure d'audience et droit d'opposition</h3>
     <p>
       Google Analytics 4 est chargé sur chaque page et mesure chaque visite. Cette mesure ne
-      dépend pas du choix effectué dans le bandeau : le bandeau ne porte que sur la mesure
-      d'audience et sur son opposition, il n'existe sur ce site aucun traceur publicitaire.
+      dépend pas du choix effectué dans le bandeau pour la mesure d'audience. Le bandeau porte
+      sur deux catégories distinctes : la mesure d'audience (chargée par défaut, refusable) et
+      la publicité (bannière Kwanko / Metaffiliation et suivi des clics d'affiliation, chargés
+      uniquement après accord explicite). Aucun traceur publicitaire autre que ceux du réseau
+      d'affiliation n'est déposé sur ce site.
     </p>
     <p>
       La mesure sert à compter les visites et à savoir quels articles sont lus. Elle ne sert pas à

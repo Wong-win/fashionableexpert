@@ -1,6 +1,7 @@
 ---
 import { getCollection } from "astro:content";
 import Layout from "../layouts/Layout.astro";
+import BannerAd from "../components/BannerAd.astro";
 import { categories, categoryUrl } from "../lib/categories";
 import { truncate } from "../lib/format";
 
@@ -47,6 +48,17 @@ const rest = articles.filter(isNew).length;
 ---
 
 <Layout>
+  <!-- Bannière publicitaire (728x90) au-dessus de l'article à la une -->
+  <div class="home-section home-banner">
+    <BannerAd
+      variant="leaderboard"
+      slotId="S5132775819F31D19"
+      loaderSrc="https://img.metaffiliation.com/na/na/res/trk/script.js"
+      width={728}
+      height={90}
+    />
+  </div>
+
   <!-- HERO -->
   {hero && (
     <section class="home-section">
@@ -169,6 +181,9 @@ const rest = articles.filter(isNew).length;
 </Layout>
 
 <style>
+  .home-banner {
+    margin-bottom: 20px;
+  }
   .home-archive-note {
     text-align: center;
     font-size: 0.9rem;

@@ -50,19 +50,21 @@ export const siteInfo = {
   /**
    * Régies / réseaux d'affiliation dont dépend le modèle économique du site.
    *
-   * Le site ne diffuse ni bannière publicitaire ni traceur publicitaire :
-   * certains articles comportent en revanche des liens d'affiliation, qui
-   * redirigent vers le site du marchand. Ajouter une entrée ici met à jour
-   * automatiquement les mentions légales et le bandeau cookies.
+   * Certains articles comportent des liens d'affiliation, qui redirigent vers
+   * le site du marchand, et la page d'accueil peut afficher une bannière
+   * publicitaire affichée par le réseau (Metaffiliation), chargée uniquement
+   * après consentement du visiteur. Ajouter une entrée ici met à jour
+   * automatiquement les mentions légales, le bandeau cookies et la politique
+   * de confidentialité.
    */
   adNetworks: [
     {
       name: "Kwanko SAS",
       /** Rôle du réseau pour le site — description factuelle et vérifiable. */
-      role: "Régie d'affiliation — suivi des clics vers le marchand",
+      role: "Régie d'affiliation et publicitaire — bannière (Metaffiliation) et suivi des clics vers le marchand",
       /** Ce que le réseau dépose ou reçoit sur le site. */
       tracker:
-        "Redirection de clic (ovw.mattsleeps.com, odx.vacancesbleues.fr), sans traceur déposé sur ce site",
+        "Bannière publicitaire (img.metaffiliation.com, chargée avec consentement) ; cookies kwknc, kwknc_ssc, kwkncses et kwkncses_ssc (Metaffiliation) ; redirection de clic (ovw.mattsleeps.com, odx.vacancesbleues.fr, action.metaffiliation.com)",
       /** Durée de conservation des identifiants de clic. */
       duration: "60 jours",
       legalId: "SIREN 440 546 885",

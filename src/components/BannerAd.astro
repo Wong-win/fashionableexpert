@@ -1,0 +1,98 @@
+---
+// BannerAd.astro — emplacement publicitaire du réseau d'affiliation (Kwanko / Metaffiliation).
+//
+// Le script du réseau n'est PAS chargé ici : il est injecté par le module de
+// consentement (src/layouts/Layout.astro) une fois que le visiteur a accepté
+// la catégorie « Publicité ». Tant que ce n'est pas le cas, le bloc reste
+// masqué (attribut `hidden`) et aucun script ni cookie tiers n'est déposé.
+interface Props {
+  variant?: "leaderboard";
+  /** Identifiant d'emplacement Kwanko (préfixe S : impression + clic). */
+  slotId: string;
+  /** Chargeur du SDK Kwanko. */
+  loaderSrc?: string;
+  width?: number;
+  height?: number;
+}
+
+const {
+  variant = "leaderboard",
+  slotId,
+  loaderSrc = "https://img.metaffiliation.com/na/na/res/trk/script.js",
+  width = 728,
+  height = 90,
+} = Astro.props;
+---
+
+<div
+  class={`banner-ad banner-ad--${variant}`}
+  style={`--ad-w:${width}px;--ad-h:${height}px`}
+  hidden
+>
+  <span class="banner-ad__label">Publicité</span>
+  <div class="banner-ad__slot" data-ad-slot={slotId} data-ad-loader={loaderSrc}></div>
+</div>
+
+<style>
+  .banner-ad {
+    width: 100%;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 0.4rem;
+    margin: 0 0 1.5rem;
+  }
+  .banner-ad[hidden] {
+    display: none;
+  }
+  .banner-ad__label {
+    font-size: 0.62rem;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    color: var(--color-muted);
+  }
+  .banner-ad--leaderboard {
+    max-width: var(--ad-w, 728px);
+    margin-left: auto;
+    margin-right: auto;
+  }
+  .banner-ad__slot {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    width: 100%;
+    min-height: var(--ad-h, 90px);
+    overflow: hidden;
+  }
+  /* Le SDK dimensionne son conteneur en styles inline (largeur fixe en px) :
+     on le plafonne à la largeur de l'emplacement pour que la créative se
+     réduise sur mobile au lieu de déborder. */
+  .banner-ad :global(.banner-ad__slot > div) {
+    max-width: 100% !important;
+    height: auto !important;
+  }
+  .banner-ad :global(.banner-ad__slot > div > div) {
+    height: auto !important;
+  }
+  .banner-ad :global(.banner-ad__slot a) {
+    display: block;
+    max-width: 100% !important;
+  }
+  .banner-ad :global(.banner-ad__slot img) {
+    max-width: 100% !important;
+    height: auto !important;
+  }
+  .banner-ad :global(.banner-ad__slot iframe) {
+    display: block;
+    border: 0;
+    max-width: 100% !important;
+    width: 100% !important;
+    height: auto !important;
+    aspect-ratio: var(--ad-w, 728) / var(--ad-h, 90);
+  }
+  @media (max-width: 760px) {
+    .banner-ad--leaderboard .banner-ad__slot {
+      min-height: 0;
+    }
+  }
+</style>

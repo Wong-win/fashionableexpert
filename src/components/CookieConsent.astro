@@ -2,6 +2,7 @@
 import { siteInfo } from "../data/site-info";
 
 const hasAds = siteInfo.adNetworks.length > 0;
+const adNames = siteInfo.adNetworks.map((n) => n.name).join(", ");
 ---
 
 <div id="fe-cc" class="fe-cc" hidden>
@@ -13,8 +14,10 @@ const hasAds = siteInfo.adNetworks.length > 0;
       {
         hasAds ? (
           <>
-            {" "}Certains liens de nos articles sont des liens d'affiliation : ils vous redirigent
-            vers le site du marchand, qui applique sa propre politique de cookies.
+            {" "}Certains liens de nos articles sont des liens d'affiliation, et une bannière publicitaire du réseau
+            {" "}{adNames} peut être affichée : elle n'est chargée qu'avec votre accord. La bannière est signalée
+            « Publicité » ; un lien d'affiliation vous redirige vers le site du marchand, qui applique sa propre
+            politique de cookies.
           </>
         ) : (
           <>
@@ -44,6 +47,17 @@ const hasAds = siteInfo.adNetworks.length > 0;
           {siteInfo.analytics.provider} compte les visites et les articles lus. Aucune revente de données, aucun usage
           publicitaire. Si vous refusez, les cookies de mesure sont supprimés de votre navigateur et la mesure n'est
           plus chargée lors de vos visites suivantes.
+        </p>
+      </li>
+      <li class="fe-cc__item">
+        <label class="fe-cc__label">
+          <input type="checkbox" data-cat="advertising" />
+          <span>Publicité et liens d'affiliation</span>
+        </label>
+        <p class="fe-cc__desc">
+          Autorise le chargement de la bannière publicitaire du réseau {adNames} (Metaffiliation) et le suivi des
+          clics des liens d'affiliation. Sans votre accord, la bannière n'est pas chargée et aucun traceur
+          publicitaire n'est déposé ; les liens d'affiliation restent consultables.
         </p>
       </li>
       <li class="fe-cc__item">
@@ -215,6 +229,7 @@ const hasAds = siteInfo.adNetworks.length > 0;
   const panel = document.getElementById("fe-cc-panel");
   if (root && panel && window.FE_CONSENT) {
     const analyticsBox = panel.querySelector<HTMLInputElement>('[data-cat="analytics"]');
+    const adsBox = panel.querySelector<HTMLInputElement>('[data-cat="advertising"]');
 
     const show = () => {
       root.hidden = false;
@@ -225,15 +240,18 @@ const hasAds = siteInfo.adNetworks.length > 0;
       panel.hidden = true;
     };
 
-    const write = (analytics: boolean) => {
-      window.FE_CONSENT.set({ necessary: true, analytics, ts: Date.now() });
-      if (!analytics) window.FE_CONSENT.purge();
+    const write = (analytics: boolean, advertising: boolean) => {
+      // Le module de Layout.astro écoute « fe:consent-changed » et charge ou
+      // purge séparément la mesure d'audience et la bannière publicitaire.
+      window.FE_CONSENT.set({ necessary: true, analytics, advertising, ts: Date.now() });
       hide();
     };
 
     const openPreferences = () => {
       const c = window.FE_CONSENT.get();
       if (analyticsBox) analyticsBox.checked = c ? c.analytics !== false : true;
+      // Publicité : jamais cochée par défaut, uniquement si déjà acceptée.
+      if (adsBox) adsBox.checked = !!(c && c.advertising);
       root.hidden = false;
       panel.hidden = false;
     };
@@ -242,10 +260,10 @@ const hasAds = siteInfo.adNetworks.length > 0;
       const target = event.target as HTMLElement;
       const action = target.getAttribute("data-action");
       if (!action) return;
-      if (action === "accept") write(true);
-      else if (action === "refuse") write(false);
+      if (action === "accept") write(true, true);
+      else if (action === "refuse") write(false, false);
       else if (action === "customise") openPreferences();
-      else if (action === "save") write(!!(analyticsBox && analyticsBox.checked));
+      else if (action === "save") write(!!(analyticsBox && analyticsBox.checked), !!(adsBox && adsBox.checked));
     });
 
     // API exposée pour le pied de page (« Gérer les cookies »).
