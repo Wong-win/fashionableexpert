@@ -9,7 +9,6 @@ categories: ["Mode femme"]
 categorySlugs: ["womens-fashion"]
 excerpt: "Une grande garde-robe ne se mesure pas au nombre de pièces, mais à la façon dont elles s'agencent. Ce guide identifie les essentiels mode féminine pour construire un vestiaire qui vous ressemble."
 image: "/images/article4_cover.jpg"
-featured: true
 ---
 
 Une grande garde-robe ne se mesure pas par le nombre de pièces qu’elle contient, mais par la façon dont ces pièces s’agencent bien et avec quelle efficacité elles servent votre vie. Les femmes les plus élégantes comprennent que la mode ne consiste pas à accumuler des vêtements, mais à créer une collection de pièces qui vous permettent de vous sentir en confiance, à l’aise et authentiquement vous-même à chaque fois que vous vous habillez.
