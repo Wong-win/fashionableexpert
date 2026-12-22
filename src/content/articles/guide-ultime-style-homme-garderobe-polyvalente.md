@@ -9,7 +9,6 @@ categories: ["Mode homme"]
 categorySlugs: ["mens-style"]
 excerpt: "Le style masculin a évolué : les anciennes règles ont cédé la place à une approche plus nuancée. Ce guide ultime vous aide à construire une garde-robe polyvalente adaptée à chaque occasion."
 image: "/images/article3_cover.jpg"
-featured: true
 ---
 
 Le style masculin a énormément évolué ces dernières années. Les anciennes règles – costumes sombres pour le travail, jeans pour le week-end, et pas grand-chose entre les deux – ont cédé la place à une approche vestimentaire plus nuancée et plus expressive. L’homme bien habillé d’aujourd’hui comprend que le style ne consiste pas à suivre des règles rigides mais à comprendre les principes de coupe, de proportion, de couleur et d’occasion qui lui permettent de faire des choix en toute confiance à chaque fois qu’il s’habille.
