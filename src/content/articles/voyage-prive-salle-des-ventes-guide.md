@@ -9,6 +9,7 @@ categories: ["Voyage"]
 categorySlugs: ["travel"]
 excerpt: "All Inclusive, circuits, hôtels, ski, parcs à thèmes, week-ends : comment s'orienter dans la page des ventes de Voyage Privé, ce que chaque rubrique dit vraiment et les points à vérifier avant de réserver."
 image: "/images/voyage-prive-salle-des-ventes-guide-cover.jpg"
+pinned: true
 ---
 
 La première fois qu'on ouvre la page des ventes de Voyage Privé, on se demande où on a atterri. Des dizaines de vignettes défilent, un compte à rebours apparaît sur certaines offres, et un message demande de se connecter pour voir la suite. Ce n'est pas une vitrine comme les autres : c'est une salle des ventes qui tourne en continu, avec des lots qui entrent et qui sortent.
